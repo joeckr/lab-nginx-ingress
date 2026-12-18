@@ -1,5 +1,5 @@
 apiVersion: v2
-name: ingress-nginx
+name: nginx-ingress
 description: Helm wrapper chart overriding Docker Hardened Images (DHI) NGINX Ingress Controller
 type: application
 version: 0.1.2
