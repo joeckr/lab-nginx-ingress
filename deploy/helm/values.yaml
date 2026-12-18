@@ -5,6 +5,10 @@ nginx-ingress:
     hostNetwork: false
     dnsPolicy: ClusterFirst
 
+    serviceAccount:
+      # Required when pulling from dhi.io or a private registry (list of secret names)
+      imagePullSecretsNames: []
+
     ingressClass:
       name: nginx
       create: true
