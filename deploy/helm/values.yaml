@@ -1,0 +1,41 @@
+# Overrides for Docker Hardened Images (DHI) NGINX Ingress Controller (oci://dhi.io/nginx-ingress-chart)
+nginx-ingress:
+  controller:
+    kind: daemonset
+    hostNetwork: false
+    dnsPolicy: ClusterFirst
+
+    serviceAccount:
+      # Required when pulling from dhi.io or a private registry (list of secret names)
+      imagePullSecretsNames: []
+
+    ingressClass:
+      name: nginx
+      create: true
+      setAsDefaultIngress: false
+
+    service:
+      create: true
+      type: LoadBalancer
+
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+
+    tolerations:
+      - key: "node-role.kubernetes.io/control-plane"
+        operator: "Exists"
+        effect: "NoSchedule"
+      - key: "node-role.kubernetes.io/master"
+        operator: "Exists"
+        effect: "NoSchedule"
+
+    config:
+      entries:
+        client-max-body-size: "50m"
+        redirect-to-https: "false"
+        use-forwarded-headers: "true"

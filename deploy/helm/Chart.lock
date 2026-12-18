@@ -1,0 +1,6 @@
+dependencies:
+- name: nginx-ingress-chart
+  repository: oci://dhi.io
+  version: 2.9.2
+digest: sha256:b24a0a6e872b7561e3256d1af0e7dcb65675314c03b2e7f82e0273f2f17ba0eb
+generated: "2026-12-18T07:24:13.060217-05:00"
