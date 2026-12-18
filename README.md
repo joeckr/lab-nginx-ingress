@@ -2,7 +2,7 @@
 
 A Helm wrapper chart repository tailored for deploying a hardened, rootless NGINX Ingress Controller (`ingress-nginx`) to Kubernetes clusters enforcing Pod Security Standards (`restricted` profile).
 
-> **Note**: This repository is an umbrella/wrapper Helm chart wrapping the official upstream [`ingress-nginx`](https://kubernetes.github.io/ingress-nginx) chart. It provides pre-configured, production-hardened defaults for clusters that enforce rootless execution across all namespaces.
+> **Note**: This repository is an umbrella/wrapper Helm chart wrapping the official upstream [`ingress-nginx`](oci://dhi.io/nginx-ingress-chart) chart. It provides pre-configured, production-hardened defaults for clusters that enforce rootless execution across all namespaces.
 
 ---
 
@@ -24,7 +24,7 @@ A Helm wrapper chart repository tailored for deploying a hardened, rootless NGIN
   - `mise.toml`: Tool version management (`helm`, `betterleaks`, `addlicense`, `trivy`, `actionlint`, `shellcheck`, `zizmor`, `hk`, `pkl`, `tombi`, `yamllint`) and task aliases.
   - `hk.pkl`: Git hooks and checks enforcing Conventional Commits, branch protection, secret scanning (`betterleaks`), Helm linting, IaC misconfiguration scanning (`trivy config`), workflow linting (`actionlint`), security audits (`zizmor`), YAML/TOML linting, shell checking (`shellcheck`), and license checks (`addlicense`).
 - **GitHub Actions CI (`.github/workflows/`)**:
-  - Reusable workflows powered by [`joeckr/ci-templates`](https://github.com/joeckr/ci-templates) (`v1.25.3`):
+  - Reusable workflows powered by [`joeckr/ci-templates`](https://github.com/joeckr/ci-templates) (`v1.26.0`):
     - `lint.yml`: Lints GitHub Actions workflows (`actionlint`), Conventional Commits (`commitlint`), and shell scripts (`shellcheck`).
     - `security.yml`: Scans commits and PRs for secret leaks (`betterleaks`), IaC misconfigurations (`trivy-config` across `deploy/`), and workflow security audits (`zizmor`).
     - `release.yml`: Automated Semantic Versioning, git tagging, release notes, `deploy/helm/Chart.yaml` version syncing, and publishing the Helm chart to GHCR as an OCI artifact.

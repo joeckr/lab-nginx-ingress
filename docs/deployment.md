@@ -1,6 +1,6 @@
 # Deployment Guide
 
-This repository maintains [`deploy/helm/`](../deploy/helm/) as the Helm wrapper chart overriding the official upstream [`ingress-nginx`](https://kubernetes.github.io/ingress-nginx) chart (version `4.15.1`, controller `v1.15.1`) with rootless, hardened defaults for Kubernetes clusters enforcing the `restricted` Pod Security Standard.
+This repository maintains [`deploy/helm/`](../deploy/helm/) as the Helm wrapper chart overriding the official upstream [`ingress-nginx`](oci://dhi.io/nginx-ingress-chart) chart (version `4.15.1`, controller `v1.15.1`) with rootless, hardened defaults for Kubernetes clusters enforcing the `restricted` Pod Security Standard.
 
 ---
 
